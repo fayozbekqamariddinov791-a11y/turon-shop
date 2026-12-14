@@ -205,7 +205,11 @@ nav button.on{background:var(--chip);color:var(--chip-ink)}
 /* =====================================================================
    1) DO'KON SOZLAMALARI — shu yerni o'zingizga moslang
    ===================================================================== */
-const SHOP = { name: "TURON", sub: "BREND", since: "— SINCE 2026" };
+const SHOP = {
+  name: "TURON", sub: "BREND", since: "— SINCE 2026",
+  owner: "Fayozbek_Qamariddinov",   // buyurtmalar keladigan Telegram username (@ belgisisiz)
+  useBotServer: false               // bot.py serverda ishlay boshlasa, true qiling
+};
 
 /* Ranglar: kalit -> rang kodi va nomlari */
 const COLORS = {
@@ -474,12 +478,23 @@ function readForm(){
   store.set("form", S.form);
 }
 
+function orderText(o){
+  const L = [];
+  L.push("🛒 Yangi buyurtma (" + SHOP.name + " " + SHOP.sub + ")", "");
+  o.items.forEach(i => L.push("• " + i.n + " — " + i.c + ", " + i.s + " × " + i.q + " = " + fmt(i.p * i.q)));
+  L.push("", "Jami: " + fmt(o.sum), "");
+  L.push("👤 " + o.name, "📞 " + o.phone);
+  L.push(o.mode === "delivery" ? "🚚 Yetkazib berish" : "🏬 Olib ketish");
+  if(o.addr) L.push("📍 " + o.addr);
+  L.push(o.pay === "cash" ? "💵 Naqd" : "💳 Karta (Click/Payme)");
+  if(o.note) L.push("💬 " + o.note);
+  return L.join("\n");
+}
+
 function submitOrder(){
   readForm();
   const f = S.form, phoneDigits = f.phone.replace(/\D/g, "");
   if(!f.name.trim() || phoneDigits.length < 9 || (f.mode === "delivery" && !f.addr.trim())){ toast(t("fill")); haptic("heavy"); return; }
-  if(inTG && tg.initDataUnsafe && tg.initDataUnsafe.query_id){ toast(t("wrongOpen")); return; }
-
   const order = {
     v:1,
     items: S.cart.map(i => { const p = P(i.id); return { n:(typeof p.name === "string" ? p.name : p.name.uz), c:colName(i.color,"uz"), s:i.size, q:i.qty, p:p.price }; }),
@@ -494,9 +509,16 @@ function submitOrder(){
   store.set("orders", S.orders);
   S.cart = []; saveCart();
 
-  if(inTG){
+  const viaKeyboard = inTG && !(tg.initDataUnsafe && tg.initDataUnsafe.query_id);
+  if(viaKeyboard && SHOP.useBotServer){
+    // bot.py ishlab turganda: buyurtma botga ketadi
     haptic("medium");
     try{ tg.sendData(payload); }catch(e){ toast(t("wrongOpen")); }
+  } else if(inTG || SHOP.owner){
+    // serversiz rejim: mijoz buyurtmani do'kon egasiga tayyor xabar qilib yuboradi
+    haptic("medium");
+    const url = "https://t.me/" + SHOP.owner + "?text=" + encodeURIComponent(orderText(order));
+    try{ inTG ? tg.openTelegramLink(url) : window.open(url, "_blank"); }catch(e){ window.open(url, "_blank"); }
   } else {
     console.log("ORDER", order);
     toast(t("preview"));
