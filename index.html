@@ -99,9 +99,9 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:44px;margin:0 0 18px;lett
 /* Bottom nav */
 nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:696px;margin:0 auto;
   background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);
-  border-radius:30px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:20}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:24px;font-size:12px;font-weight:600;color:var(--muted);position:relative}
-nav button svg{width:24px;height:24px}
+  border-radius:30px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.12);z-index:20}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:24px;font-size:11px;font-weight:600;color:var(--muted);position:relative}
+nav button svg{width:23px;height:23px}
 nav button.on{background:var(--chip);color:var(--chip-ink)}
 .cnt{position:absolute;top:2px;left:calc(50% + 6px);background:var(--deep);color:#fff;font-size:11px;min-width:19px;height:19px;
   border-radius:10px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--card)}
@@ -143,6 +143,58 @@ nav button.on{background:var(--chip);color:var(--chip-ink)}
 .st{font-size:12px;padding:5px 10px;border-radius:20px;background:var(--ok-bg);color:var(--ok-ink)}
 .oi-d{font-size:13px;color:var(--muted);line-height:1.5}
 
+/* Home */
+.home-search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:20px 0 18px}
+.home-search svg{width:20px;height:20px;color:var(--muted);flex:none}
+.home-search input{border:0;outline:0;background:transparent;width:100%;font-size:16px}
+.home-search input::placeholder{color:var(--muted)}
+.cats{display:flex;gap:14px;overflow-x:auto;margin:0 -16px 20px;padding:2px 16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;text-align:center;line-height:1.2}
+.cat .ring{width:70px;height:70px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--accent),var(--deep))}
+.cat .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);display:block;background:var(--ph1)}
+.hero{position:relative;border-radius:26px;overflow:hidden;padding:24px 20px;margin-bottom:24px;color:#fff;
+  background:linear-gradient(135deg,#2B1A1C 0%,#8B1E24 60%,#BD8085 100%)}
+.hero small{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.8}
+.hero h2{font-family:Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 6px}
+.hero p{margin:0 0 16px;opacity:.85;font-size:14px}
+.hero button{background:#fff;color:#1E1B1A;padding:11px 20px;border-radius:30px;font-weight:700;font-size:14px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 12px}
+.sec-h h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0}
+.sec-h button{font-size:14px;font-weight:600;color:var(--deep)}
+.hs{display:flex;gap:12px;overflow-x:auto;margin:0 -16px 24px;padding:2px 16px 8px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.hs::-webkit-scrollbar{display:none}
+.hs .card{flex:none;width:172px;scroll-snap-align:start}
+.all-btn{display:block;width:100%;padding:15px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:700;margin-bottom:10px}
+
+/* Profile */
+.pc{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--shadow);margin:24px 0 12px}
+.av{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:24px;font-weight:700;
+  background:var(--chip);color:var(--chip-ink);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.pc-b{flex:1;min-width:0}
+.pc-n{font-weight:700;font-size:18px}
+.pc-p{color:var(--muted);font-size:14px;margin-top:3px}
+.pen{width:44px;height:44px;border-radius:14px;background:var(--ok-bg);color:var(--ok-ink);display:grid;place-items:center;flex:none}
+.pen svg{width:20px;height:20px}
+.group{background:var(--card);border-radius:24px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.li{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;text-align:left;font-size:16px;text-decoration:none;color:inherit}
+.li + .li{border-top:1px solid var(--line)}
+.li .ic{width:38px;height:38px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--muted)}
+.li .ic svg{width:20px;height:20px}
+.li .lt{flex:1}
+.li .lv{color:var(--muted);font-size:14px}
+.li .chev{width:18px;height:18px;color:var(--muted);flex:none}
+.li .pill{font-size:12px;padding:4px 9px;border-radius:20px;background:var(--chip);color:var(--chip-ink);font-weight:700}
+.sw{width:46px;height:28px;border-radius:20px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--accent)}
+.sw.on::after{transform:translateX(18px)}
+.info-t{white-space:pre-line;line-height:1.6;font-size:16px;background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:600;color:var(--muted)}
+.back svg{width:18px;height:18px}
+.ver{text-align:center;color:var(--muted);font-size:12px;margin:18px 0}
+
 /* Sheet & toast */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .ov.show{opacity:1;pointer-events:auto}
@@ -171,13 +223,16 @@ nav button.on{background:var(--chip);color:var(--chip-ink)}
   </div>
   <div class="h-right">
     <button class="icon-btn" data-act="theme" aria-label="Rejim" id="themeBtn"></button>
-    <div class="lang" id="langBox"></div>
+    <button class="icon-btn" data-act="chat" aria-label="Chat" id="chatBtn"></button>
   </div>
 </header>
 
 <main>
+  <!-- Home -->
+  <section id="p-home"></section>
+
   <!-- Catalog -->
-  <section id="p-catalog">
+  <section id="p-catalog" class="hidden">
     <div class="eyebrow" id="eyebrow"></div>
     <h1 data-i="collection"></h1>
     <div class="search">
@@ -194,6 +249,10 @@ nav button.on{background:var(--chip);color:var(--chip-ink)}
   <section id="p-orders" class="hidden"></section>
   <!-- Favourites -->
   <section id="p-fav" class="hidden"></section>
+  <!-- Profile -->
+  <section id="p-profile" class="hidden"></section>
+  <!-- Info pages (Biz haqimizda, yetkazib berish, ...) -->
+  <section id="p-info" class="hidden"></section>
 </main>
 
 <nav id="nav"></nav>
@@ -208,7 +267,38 @@ nav button.on{background:var(--chip);color:var(--chip-ink)}
 const SHOP = {
   name: "TURON", sub: "BREND", since: "— SINCE 2026",
   owner: "Fayozbek_Qamariddinov",   // buyurtmalar keladigan Telegram username (@ belgisisiz)
-  useBotServer: false               // bot.py serverda ishlay boshlasa, true qiling
+  useBotServer: false,              // bot.py serverda ishlay boshlasa, true qiling
+  /* Bosh sahifadagi katta banner */
+  banner: {
+    small: { uz:"Yangi mavsum",            ru:"Новый сезон",            en:"New season" },
+    title: { uz:"Qishki kolleksiya",       ru:"Зимняя коллекция",       en:"Winter collection" },
+    text:  { uz:"Issiq va zamonaviy kiyimlar", ru:"Тёплая и стильная одежда", en:"Warm and stylish clothing" }
+  }
+};
+
+/* "Biz bilan bog'lanish" — akkauntlar. Yangi odam qo'shish uchun yana bitta qator yozing.
+   tg — Telegram username (@ belgisiz), phone — telefon (bo'lmasa "" qoldiring) */
+const CONTACTS = [
+  { name:"Fayozbek", tg:"Fayozbek_Qamariddinov", phone:"" }
+];
+
+/* Profil ichidagi ma'lumot sahifalari — matnlarni o'zingizga moslang */
+const INFO = {
+  about: {
+    uz:"TURON — erkaklar kiyimlari do'koni.\n\nBiz sifatli va zamonaviy kiyimlarni qulay narxlarda taklif qilamiz. Buyurtmani shu yerning o'zida, bir necha bosishda berishingiz mumkin.",
+    ru:"TURON — магазин мужской одежды.\n\nМы предлагаем качественную и современную одежду по доступным ценам. Заказ можно оформить прямо здесь в несколько нажатий.",
+    en:"TURON is a men's clothing store.\n\nWe offer quality, modern clothing at fair prices. You can place an order right here in a few taps."
+  },
+  delivery: {
+    uz:"• Toshkent bo'ylab: 1–2 kun\n• Viloyatlarga: 2–5 kun\n• Yetkazib berish narxi buyurtma tasdiqlanganda aytiladi\n• Do'kondan olib ketish ham mumkin",
+    ru:"• По Ташкенту: 1–2 дня\n• В регионы: 2–5 дней\n• Стоимость доставки сообщается при подтверждении заказа\n• Возможен самовывоз",
+    en:"• Tashkent: 1–2 days\n• Regions: 2–5 days\n• Delivery cost is confirmed with your order\n• Pickup is also available"
+  },
+  returns: {
+    uz:"• O'lcham to'g'ri kelmasa, kiyimni 3 kun ichida almashtirish mumkin\n• Kiyim kiyilmagan va yorlig'i saqlangan bo'lishi kerak\n• Savollar bo'lsa, «Biz bilan bog'lanish» bo'limi orqali yozing",
+    ru:"• Если размер не подошёл, вещь можно обменять в течение 3 дней\n• Вещь не должна быть ношеной, бирка должна сохраниться\n• Вопросы — через раздел «Связаться с нами»",
+    en:"• If the size doesn't fit, you can exchange the item within 3 days\n• The item must be unworn with its tag attached\n• Questions? Use \"Contact us\""
+  }
 };
 
 /* Ranglar: kalit -> rang kodi va nomlari */
@@ -256,7 +346,11 @@ const PRODUCTS = [
 const T = {
   uz:{ collection:"Kolleksiya", search:"Nom bo'yicha qidirish", color:"Tus", size:"O'lcham", toCart:"Savatga",
        added:"Savatga qo'shildi", inStock:"Mavjud", delivery:"Yetkazish: {d} kun",
-       nCatalog:"Katalog", nCart:"Savat", nOrders:"So'rovlar", nFav:"Saralangan",
+       nCatalog:"Katalog", nCart:"Savat", nOrders:"Buyurtmalarim", nFav:"Saralangan", nHome:"Bosh sahifa", nProfile:"Profil",
+       hSearch:"Mahsulotlarni qidirish", cats:"Toifalar", top:"Top mahsulotlar", sale:"Chegirmalar", seeAll:"Barchasi", allProducts:"Barcha mahsulotlar", look:"Ko'rish",
+       guest:"Mehmon", noPhone:"Telefon kiritilmagan", reviews:"Fikr qoldirish", night:"Tungi rejim", lang:"Til", about:"Biz haqimizda",
+       delivTerms:"Yetkazib berish shartlari", returns:"Qaytarish va almashtirish shartlari", contact:"Biz bilan bog'lanish", back:"Orqaga",
+       editProfile:"Ma'lumotlarim", save:"Saqlash", saved:"Saqlandi", pickLang:"Tilni tanlang", reviewText:"TURON do'koni haqida fikrim: ", write:"Yozish",
        cartEmpty:"Savat bo'sh", cartHint:"Katalogdan yoqqan kiyimni tanlang", toCatalog:"Katalogga o'tish",
        sum:"Mahsulotlar", total:"Jami", info:"Buyurtma ma'lumotlari", name:"Ismingiz", phone:"Telefon raqam",
        deliv:"Yetkazib berish", pickup:"Olib ketish", address:"Manzil (shahar, ko'cha, uy)", note:"Izoh (ixtiyoriy)",
@@ -268,7 +362,11 @@ const T = {
        pickSize:"O'lchamni tanlang", nothing:"Hech narsa topilmadi", tooBig:"Savat juda katta, ikkiga bo'lib buyurtma bering" },
   ru:{ collection:"Коллекция", search:"Поиск по названию", color:"Цвет", size:"Размер", toCart:"В корзину",
        added:"Добавлено в корзину", inStock:"В наличии", delivery:"Доставка: {d} дн.",
-       nCatalog:"Каталог", nCart:"Корзина", nOrders:"Заказы", nFav:"Избранное",
+       nCatalog:"Каталог", nCart:"Корзина", nOrders:"Мои заказы", nFav:"Избранное", nHome:"Главная", nProfile:"Профиль",
+       hSearch:"Поиск товаров", cats:"Категории", top:"Топ товары", sale:"Скидки", seeAll:"Все", allProducts:"Все товары", look:"Смотреть",
+       guest:"Гость", noPhone:"Телефон не указан", reviews:"Оставить отзыв", night:"Тёмная тема", lang:"Язык", about:"О нас",
+       delivTerms:"Условия доставки", returns:"Условия возврата и обмена", contact:"Связаться с нами", back:"Назад",
+       editProfile:"Мои данные", save:"Сохранить", saved:"Сохранено", pickLang:"Выберите язык", reviewText:"Мой отзыв о магазине TURON: ", write:"Написать",
        cartEmpty:"Корзина пуста", cartHint:"Выберите одежду в каталоге", toCatalog:"В каталог",
        sum:"Товары", total:"Итого", info:"Данные заказа", name:"Ваше имя", phone:"Телефон",
        deliv:"Доставка", pickup:"Самовывоз", address:"Адрес (город, улица, дом)", note:"Комментарий (необязательно)",
@@ -280,7 +378,11 @@ const T = {
        pickSize:"Выберите размер", nothing:"Ничего не найдено", tooBig:"Корзина слишком большая, разделите заказ" },
   en:{ collection:"Collection", search:"Search by name", color:"Color", size:"Size", toCart:"Add to cart",
        added:"Added to cart", inStock:"In stock", delivery:"Delivery: {d} days",
-       nCatalog:"Catalog", nCart:"Cart", nOrders:"Orders", nFav:"Saved",
+       nCatalog:"Catalog", nCart:"Cart", nOrders:"My orders", nFav:"Saved", nHome:"Home", nProfile:"Profile",
+       hSearch:"Search products", cats:"Categories", top:"Top products", sale:"On sale", seeAll:"See all", allProducts:"All products", look:"Shop now",
+       guest:"Guest", noPhone:"No phone added", reviews:"Leave a review", night:"Dark mode", lang:"Language", about:"About us",
+       delivTerms:"Delivery terms", returns:"Returns & exchanges", contact:"Contact us", back:"Back",
+       editProfile:"My details", save:"Save", saved:"Saved", pickLang:"Choose language", reviewText:"My review of TURON store: ", write:"Message",
        cartEmpty:"Your cart is empty", cartHint:"Pick something from the catalog", toCatalog:"Go to catalog",
        sum:"Items", total:"Total", info:"Order details", name:"Your name", phone:"Phone number",
        deliv:"Delivery", pickup:"Pickup", address:"Address (city, street, house)", note:"Note (optional)",
@@ -310,7 +412,7 @@ const S = {
   fav: store.get("fav", []),
   orders: store.get("orders", []),
   form: store.get("form", { name:"", phone:"+998 ", addr:"", note:"", mode:"delivery", pay:"cash" }),
-  sel: {}, cat:"all", q:"", page:"catalog"
+  sel: {}, cat:"all", q:"", page:"home", info:"about"
 };
 
 const $ = id => document.getElementById(id);
@@ -351,7 +453,22 @@ const I = {
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-linecap="round" stroke-width="2.6"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>',
+  box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg>',
+  review:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="m12 7.5.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke-width="1"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>',
+  truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+  undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/></svg>'
 };
 
 /* --- tema (kunduzgi / tungi) --- */
@@ -378,8 +495,7 @@ function applyLang(){
   $("eyebrow").textContent = SHOP.name + " " + SHOP.sub;
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
   $("q").placeholder = t("search");
-  $("langBox").innerHTML = ["ru","uz","en"].map(l =>
-    `<button data-act="lang" data-v="${l}" class="${l===S.lang?"on":""}">${l.toUpperCase()}</button>`).join("");
+  $("chatBtn").innerHTML = I.chat;
 }
 
 /* --- katalog --- */
@@ -530,11 +646,11 @@ function submitOrder(){
 function renderOrders(){
   const el = $("p-orders");
   if(!S.orders.length){
-    el.innerHTML = `<div class="page-title">${t("nOrders")}</div><div class="empty"><b>${t("ordersEmpty")}</b>${t("ordersHint")}</div>`;
+    el.innerHTML = backHTML() + `<div class="page-title">${t("nOrders")}</div><div class="empty"><b>${t("ordersEmpty")}</b>${t("ordersHint")}</div>`;
     return;
   }
   const loc = { uz:"uz-UZ", ru:"ru-RU", en:"en-GB" }[S.lang];
-  el.innerHTML = `<div class="page-title">${t("nOrders")}</div>` + S.orders.map(o => {
+  el.innerHTML = backHTML() + `<div class="page-title">${t("nOrders")}</div>` + S.orders.map(o => {
     let d = ""; try{ d = new Date(o.date).toLocaleString(loc, { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" }); }catch(e){}
     return `<div class="oi">
       <div class="oi-h"><span class="oi-n">#${o.no}</span><span class="st">${t("status")}</span></div>
@@ -550,33 +666,136 @@ function renderFav(){
 }
 
 /* --- navigatsiya --- */
+/* --- yordamchi --- */
+const TGU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+function openTg(url){ try{ inTG ? tg.openTelegramLink(url) : window.open(url, "_blank"); }catch(e){ window.open(url, "_blank"); } }
+function backHTML(){ return `<button class="back" data-act="nav" data-v="profile">${I.left}${t("back")}</button>`; }
+function catImg(c){
+  if(c.img) return c.img;
+  const p = PRODUCTS.find(x => x.cat === c.id) || PRODUCTS[0];
+  return ph({ cat: c.id === "all" ? "top" : c.id, colors: p ? p.colors : ["navy"] });
+}
+
+/* --- bosh sahifa --- */
+function renderHome(){
+  const tops = PRODUCTS.filter(p => p.top), sales = PRODUCTS.filter(p => p.oldPrice);
+  const topList = (tops.length ? tops : PRODUCTS).slice(0, 8);
+  const b = SHOP.banner;
+  $("p-home").innerHTML = `
+    <button class="home-search" data-act="go-search" style="width:100%;text-align:left">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span style="color:var(--muted);font-size:16px">${t("hSearch")}</span>
+    </button>
+    <div class="cats">${CATEGORIES.filter(c => c.id !== "all").map(c => `
+      <button class="cat" data-act="home-cat" data-v="${c.id}">
+        <span class="ring"><img src="${esc(catImg(c))}" alt=""></span>${esc(nm(c))}
+      </button>`).join("")}</div>
+    <div class="hero">
+      <small>${esc(nm(b.small))}</small>
+      <h2>${esc(nm(b.title))}</h2>
+      <p>${esc(nm(b.text))}</p>
+      <button data-act="home-cat" data-v="all">${t("look")} →</button>
+    </div>
+    <div class="sec-h"><h3>${t("top")}</h3><button data-act="home-cat" data-v="all">${t("seeAll")}</button></div>
+    <div class="hs">${topList.map(cardHTML).join("")}</div>
+    ${sales.length ? `<div class="sec-h"><h3>${t("sale")}</h3><button data-act="home-cat" data-v="all">${t("seeAll")}</button></div>
+    <div class="hs">${sales.map(cardHTML).join("")}</div>` : ""}
+    <button class="all-btn" data-act="home-cat" data-v="all">${t("allProducts")} (${PRODUCTS.length})</button>`;
+}
+
+/* --- profil --- */
+function renderProfile(){
+  const name = S.form.name.trim() || (TGU && TGU.first_name) || t("guest");
+  const phone = S.form.phone.replace(/\D/g, "").length >= 9 ? S.form.phone : t("noPhone");
+  const photo = TGU && TGU.photo_url;
+  const dark = document.documentElement.dataset.theme === "dark";
+  const row = (act, v, ic, label, right) =>
+    `<button class="li" data-act="${act}" data-v="${v||""}"><span class="ic">${ic}</span><span class="lt">${label}</span>${right||""}${act!=="theme"?`<span class="chev">${I.chev}</span>`:""}</button>`;
+  $("p-profile").innerHTML = `
+    <div class="pc">
+      <div class="av">${photo ? `<img src="${esc(photo)}" alt="">` : esc(name.charAt(0).toUpperCase())}</div>
+      <div class="pc-b"><div class="pc-n">${esc(name)}</div><div class="pc-p">${esc(phone)}</div></div>
+      <button class="pen" data-act="edit-profile" aria-label="edit">${I.pen}</button>
+    </div>
+    <div class="group">
+      ${row("nav","orders",I.box,t("nOrders"), S.orders.length ? `<span class="pill">${S.orders.length}</span>` : "")}
+      ${row("review","",I.review,t("reviews"))}
+    </div>
+    <div class="group">
+      ${row("theme","",I.moon,t("night"), `<span class="sw ${dark?"on":""}"></span>`)}
+      ${row("lang-sheet","",I.globe,t("lang"), `<span class="lv">${{uz:"O'zbekcha",ru:"Русский",en:"English"}[S.lang]}</span>`)}
+      ${row("info","about",I.info,t("about"))}
+      ${row("info","delivery",I.truck,t("delivTerms"))}
+      ${row("info","returns",I.undo,t("returns"))}
+      ${row("info","contact",I.mail,t("contact"))}
+    </div>
+    <div class="ver">${esc(SHOP.name + " " + SHOP.sub)}</div>`;
+}
+
+/* --- ma'lumot sahifalari --- */
+function renderInfo(){
+  const k = S.info;
+  let body;
+  if(k === "contact"){
+    body = `<div class="group">${CONTACTS.map(c => `
+      <a class="li" href="https://t.me/${esc(c.tg)}" data-act="tg" data-v="${esc(c.tg)}">
+        <span class="ic">${I.send}</span><span class="lt">${esc(c.name)}<br><span class="lv">@${esc(c.tg)}</span></span><span class="chev">${I.chev}</span></a>
+      ${c.phone ? `<a class="li" href="tel:${esc(c.phone.replace(/[^\d+]/g,""))}"><span class="ic">${I.phone}</span><span class="lt">${esc(c.phone)}</span><span class="chev">${I.chev}</span></a>` : ""}`).join("")}</div>`;
+  } else {
+    body = `<div class="info-t">${esc(nm(INFO[k]))}</div>`;
+  }
+  const title = { about:"about", delivery:"delivTerms", returns:"returns", contact:"contact" }[k];
+  $("p-info").innerHTML = backHTML() + `<div class="page-title" style="font-size:30px">${t(title)}</div>` + body;
+}
+
+/* --- navigatsiya --- */
+const NAV = ["home","catalog","cart","fav","profile"];
 function renderNav(){
   const n = cartCount();
-  const items = [["catalog",I.grid,"nCatalog"],["cart",I.bag,"nCart"],["orders",I.list,"nOrders"],["fav",I.heart,"nFav"]];
+  const items = [["home",I.home,"nHome"],["catalog",I.grid,"nCatalog"],["cart",I.bag,"nCart"],["fav",I.heart,"nFav"],["profile",I.user,"nProfile"]];
+  const cur = (S.page === "orders" || S.page === "info") ? "profile" : S.page;
   $("nav").innerHTML = items.map(([id, ic, k]) =>
-    `<button data-act="nav" data-v="${id}" class="${S.page===id?"on":""}">${ic}${t(k)}${id==="cart"&&n?`<span class="cnt">${n}</span>`:""}</button>`).join("");
+    `<button data-act="nav" data-v="${id}" class="${cur===id?"on":""}">${ic}${t(k)}${id==="cart"&&n?`<span class="cnt">${n}</span>`:""}</button>`).join("");
 }
 function renderPage(){
-  ["catalog","cart","orders","fav"].forEach(p => $("p-"+p).classList.toggle("hidden", p !== S.page));
+  ["home","catalog","cart","orders","fav","profile","info"].forEach(p => $("p-"+p).classList.toggle("hidden", p !== S.page));
+  if(S.page === "home") renderHome();
   if(S.page === "catalog"){ renderChips(); renderGrid(); }
   if(S.page === "cart") renderCart();
   if(S.page === "orders") renderOrders();
   if(S.page === "fav") renderFav();
+  if(S.page === "profile") renderProfile();
+  if(S.page === "info") renderInfo();
   renderNav();
-  try{ S.page === "catalog" ? tg.BackButton.hide() : tg.BackButton.show(); }catch(e){}
+  try{ S.page === "home" ? tg.BackButton.hide() : tg.BackButton.show(); }catch(e){}
 }
 function go(page){ if(S.page === "cart") readForm(); S.page = page; renderPage(); window.scrollTo(0, 0); }
+function goBack(){ go((S.page === "orders" || S.page === "info") ? "profile" : "home"); }
 function renderAll(){ applyLang(); renderPage(); }
 
-/* --- tanlash oynasi (tus / o'lcham) --- */
+/* --- pastdan chiqadigan oyna (tus, o'lcham, til, profil) --- */
 let sheetCtx = null;
+function showSheet(html){ $("sheet").innerHTML = `<div class="grab"></div>` + html; $("ov").classList.add("show"); $("sheet").classList.add("show"); }
 function openSheet(kind, id){
+  if(kind === "lang"){
+    sheetCtx = { kind };
+    showSheet(`<h4>${t("pickLang")}</h4><div class="s-list">${[["uz","O'zbekcha"],["ru","Русский"],["en","English"]].map(([l, n]) =>
+      `<button class="${l===S.lang?"on":""}" data-act="choose" data-v="${l}">${n}</button>`).join("")}</div>`);
+    return;
+  }
+  if(kind === "profile"){
+    sheetCtx = { kind };
+    showSheet(`<h4>${t("editProfile")}</h4>
+      <div class="field"><label>${t("name")}</label><input id="p-name" value="${esc(S.form.name || (TGU && TGU.first_name) || "")}" autocomplete="name"></div>
+      <div class="field"><label>${t("phone")}</label><input id="p-phone" type="tel" value="${esc(S.form.phone)}" autocomplete="tel"></div>
+      <button class="big" data-act="save-profile">${t("save")}</button>`);
+    return;
+  }
   const p = P(id), s = selOf(p); sheetCtx = { kind, id };
   const body = kind === "color"
     ? `<div class="s-list">${p.colors.map(c => `<button class="${c===s.color?"on":""}" data-act="choose" data-v="${c}"><span class="dot" style="background:${colHex(c)}"></span>${esc(colName(c))}</button>`).join("")}</div>`
     : `<div class="s-grid">${p.sizes.map(z => `<button class="${z===s.size?"on":""}" data-act="choose" data-v="${esc(z)}">${esc(z)}</button>`).join("")}</div>`;
-  $("sheet").innerHTML = `<div class="grab"></div><h4>${t(kind === "color" ? "pickColor" : "pickSize")}</h4>${body}`;
-  $("ov").classList.add("show"); $("sheet").classList.add("show");
+  showSheet(`<h4>${t(kind === "color" ? "pickColor" : "pickSize")}</h4>${body}`);
 }
 function closeSheet(){ $("ov").classList.remove("show"); $("sheet").classList.remove("show"); sheetCtx = null; }
 
@@ -592,6 +811,17 @@ document.addEventListener("click", e => {
       const cur = document.documentElement.dataset.theme;
       S.theme = cur === "dark" ? "light" : "dark"; store.set("theme", S.theme); applyTheme(); renderPage(); haptic(); break; }
     case "lang": S.lang = v; store.set("lang", v); if(S.page==="cart") readForm(); renderAll(); break;
+    case "lang-sheet": openSheet("lang"); break;
+    case "edit-profile": openSheet("profile"); break;
+    case "save-profile": {
+      S.form.name = $("p-name").value.trim(); S.form.phone = $("p-phone").value.trim();
+      store.set("form", S.form); closeSheet(); renderPage(); toast(t("saved")); break; }
+    case "chat": if(CONTACTS[0]) openTg("https://t.me/" + CONTACTS[0].tg); break;
+    case "tg": e.preventDefault(); openTg("https://t.me/" + v); break;
+    case "review": if(CONTACTS[0]) openTg("https://t.me/" + CONTACTS[0].tg + "?text=" + encodeURIComponent(t("reviewText"))); break;
+    case "info": S.info = v; go("info"); break;
+    case "go-search": go("catalog"); setTimeout(() => { try{ $("q").focus(); }catch(e){} }, 50); break;
+    case "home-cat": S.cat = v; S.q = ""; $("q").value = ""; go("catalog"); break;
     case "cat": S.cat = v; renderChips(); renderGrid(); break;
     case "nav": go(v); break;
     case "fav": {
@@ -600,7 +830,9 @@ document.addEventListener("click", e => {
     case "pick-color": openSheet("color", id); break;
     case "pick-size": openSheet("size", id); break;
     case "choose": {
-      if(!sheetCtx) break; const s = selOf(P(sheetCtx.id));
+      if(!sheetCtx) break;
+      if(sheetCtx.kind === "lang"){ S.lang = v; store.set("lang", v); closeSheet(); renderAll(); break; }
+      const s = selOf(P(sheetCtx.id));
       s[sheetCtx.kind] = v; closeSheet(); renderPage(); break; }
     case "close": closeSheet(); break;
     case "add": {
@@ -621,7 +853,7 @@ $("q").addEventListener("input", e => { S.q = e.target.value; renderGrid(); });
 /* --- ishga tushirish --- */
 if(tg){
   try{ tg.ready(); tg.expand(); }catch(e){}
-  try{ tg.BackButton.onClick(() => go("catalog")); }catch(e){}
+  try{ tg.BackButton.onClick(goBack); }catch(e){}
   try{ tg.onEvent("themeChanged", () => { if(!S.theme) applyTheme(); }); }catch(e){}
 }
 applyTheme();
